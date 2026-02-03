@@ -8,11 +8,11 @@
     body {
       margin: 0;
       height: 100vh;
-      background: #1a1a2e; /* Thoda gehra midnight blue background */
+      background: #1a1a2e; 
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       overflow: hidden;
       position: relative;
     }
@@ -21,62 +21,53 @@
       text-align: center;
       color: white;
       z-index: 10;
-      background: rgba(0, 0, 0, 0.5); /* Text area ko thoda highlight kiya */
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 0 20px rgba(255, 105, 180, 0.4); /* Pink shadow */
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
     }
 
     h1 {
       margin-bottom: 30px;
-      font-size: 36px;
-      text-shadow: 1px 1px 5px #ff69b4; /* Pink text shadow */
+      font-size: 32px;
+      text-shadow: 2px 2px 10px #ff69b4;
     }
 
     button {
-      font-size: 22px;
-      padding: 12px 35px;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 40px;
       margin: 10px;
       border: none;
-      border-radius: 10px;
+      border-radius: 50px;
       cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     }
 
     #yes {
-      background: #22c55e;
+      background: linear-gradient(45deg, #22c55e, #16a34a);
       color: white;
     }
 
     #no {
-      background: #ef4444;
+      background: linear-gradient(45deg, #ef4444, #dc2626);
       color: white;
       position: absolute;
     }
 
-    /* Floating Emojis and Balloons Styling */
     .floating-item {
       position: absolute;
       user-select: none;
       pointer-events: none;
-      animation: floatAndFade 8s linear infinite;
+      animation: floatAndFade 7s linear infinite;
       opacity: 0;
-      font-size: 30px; /* Base size badha diya hai */
     }
 
     @keyframes floatAndFade {
-      0% {
-        transform: translateY(100vh) scale(0.5) rotate(0deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translateY(-20vh) scale(2.5) rotate(720deg); /* Bada size and rotation */
-        opacity: 0;
-      }
+      0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-20vh) scale(2) rotate(360deg); opacity: 0; }
     }
   </style>
 </head>
@@ -92,69 +83,57 @@
   <script>
     const noBtn = document.getElementById("no");
     const yesBtn = document.getElementById("yes");
+    const items = ["❤️", "💕", "💖", "🌟", "🥰", "🎈", "🌹", "✨"];
 
-    // Emojis, balloons aur stars ki list
-    const items = ["❤️", "💕", "💖", "🌟", "✨", "🥰", "😍", "🎈", "💗", "🌹"];
-
-    // Floating items Create karne ka function
     function createFloatingItem() {
       const item = document.createElement("div");
       item.classList.add("floating-item");
-      
-      // Random item select karna
       item.innerHTML = items[Math.floor(Math.random() * items.length)];
-      
-      // Font size random aur bada rakhna (30px se 60px ke beech)
       item.style.fontSize = Math.random() * 30 + 30 + "px"; 
       item.style.left = Math.random() * 100 + "vw";
-      item.style.animationDuration = Math.random() * 5 + 6 + "s"; // 6 se 11 seconds ki speed
-
+      item.style.animationDuration = Math.random() * 3 + 4 + "s";
       document.body.appendChild(item);
-
-      // Animation khatam hone ke baad item remove kar dena
-      setTimeout(() => {
-        item.remove();
-      }, 8000); // Animation duration ke hisaab se time set kiya hai
+      setTimeout(() => { item.remove(); }, 7000);
     }
 
-    // Har 150ms mein ek naya item banega
     setInterval(createFloatingItem, 150);
 
-    // NO button logic (same as before)
     noBtn.addEventListener("mouseover", () => {
-      const x = Math.random() * (window.innerWidth - 120);
-      const y = Math.random() * (window.innerHeight - 60);
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 80);
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
     });
 
-    // YES click logic (same as before)
     yesBtn.addEventListener("click", () => {
+      // Content Reset
       document.body.innerHTML = `
         <div style="
-          height:100vh;
-          display:flex;
-          flex-direction:column;
-          align-items:center;
-          justify-content:center;
-          background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-          color:white;
-          font-family:Arial;
-          text-align:center;
-          padding:20px;
+          height:100vh; width:100vw;
+          display:flex; flex-direction:column;
+          align-items:center; justify-content:center;
+          background: #000;
+          color:white; text-align:center;
+          padding: 20px;
         ">
+          <!-- Naya Working Gif Link -->
           <img
-            src="https://media.giphy.com"
-            alt="smile gif"
-            style="width:220px;border-radius:20px;margin-bottom:25px;"
+            src="https://media.tenor.com"
+            alt="Happy Dance"
+            style="width:280px; border-radius:20px; box-shadow: 0 0 20px #ff69b4; margin-bottom:20px;"
+            onload="console.log('GIF Loaded Successfully!');" 
+            onerror="alert('GIF load nahi hua, internet connection check karein ya browser cache clear karein.');"
           >
-          <div style="font-size:34px;line-height:1.5;">
+
+          <div style="font-size:36px; font-weight:bold; line-height:1.4;">
             Thanks 😄<br>
             Congratulations 🎉<br>
-            <span style="color:#ffd700;">
+            <span style="color:#ffd700; text-shadow: 0 0 10px #ffd700;">
               Your choice is outstanding 💎
             </span>
           </div>
+          
+          <p style="margin-top:20px; font-size:18px; color:#ff69b4;">See you soon! ❤️</p>
         </div>
       `;
     });
